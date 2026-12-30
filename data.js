@@ -68,28 +68,28 @@ const YEARS = [
     label: "ชั้นปีที่ 1",
     shortLabel: "ปี 1",
     color: "#C5A6C7",
-    description: "วิชาพื้นฐานและรายวิชาตัวอย่างชั้นปีที่ 1 [ตัวอย่าง]"
+    description: ""
   },
   {
     year: 2,
     label: "ชั้นปีที่ 2",
     shortLabel: "ปี 2",
     color: "#DEA6D5",
-    description: "วิชาแกนหลักและรายวิชาตัวอย่างชั้นปีที่ 2 [ตัวอย่าง]"
+    description: ""
   },
   {
     year: 3,
     label: "ชั้นปีที่ 3",
     shortLabel: "ปี 3",
     color: "#D28BB5",
-    description: "วิชาเฉพาะด้านและรายวิชาตัวอย่างชั้นปีที่ 3 [ตัวอย่าง]"
+    description: ""
   },
   {
     year: 4,
     label: "ชั้นปีที่ 4",
     shortLabel: "ปี 4",
     color: "#A378B5",
-    description: "วิชาขั้นสูงและรายวิชาตัวอย่างชั้นปีที่ 4 [ตัวอย่าง]"
+    description: ""
   }
 ];
 
@@ -104,71 +104,7 @@ const YEARS = [
  *     isSample: true          // ลบหรือเปลี่ยนเป็น false เมื่อเป็นรายวิชาจริง
  *   },
  * ---------------------------------------------------------------------------- */
-const SUBJECTS = [
-  // --- ชั้นปีที่ 1 (ตัวอย่าง) ---
-  {
-    id: "acc101",
-    name: "การบัญชีขั้นต้น 1",
-    year: 1,
-    isSample: true
-  },
-  {
-    // ตั้งใจใช้ชื่อวิชายาวเพื่อทดสอบการตัดบรรทัดบนจอมือถือ 360px
-    id: "acc102",
-    name: "หลักเศรษฐศาสตร์จุลภาคและการประยุกต์ในงานบัญชีและธุรกิจเบื้องต้น",
-    year: 1,
-    isSample: true
-  },
-  {
-    // วิชาตัวอย่างที่ยังไม่มีชีท เพื่อทดสอบข้อความแจ้ง "ยังไม่มีชีทในวิชานี้"
-    id: "fin101",
-    name: "การเงินธุรกิจเบื้องต้น",
-    year: 1,
-    isSample: true
-  },
-
-  // --- ชั้นปีที่ 2 (ตัวอย่าง) ---
-  {
-    id: "acc201",
-    name: "การบัญชีขั้นกลาง 1",
-    year: 2,
-    isSample: true
-  },
-  {
-    id: "tax201",
-    name: "การบัญชีภาษีอากรเบื้องต้น",
-    year: 2,
-    isSample: true
-  },
-
-  // --- ชั้นปีที่ 3 (ตัวอย่าง) ---
-  {
-    id: "acc301",
-    name: "การบัญชีต้นทุนและการบัญชีบริหาร",
-    year: 3,
-    isSample: true
-  },
-  {
-    id: "fin301",
-    name: "การวิเคราะห์งบการเงิน",
-    year: 3,
-    isSample: true
-  },
-
-  // --- ชั้นปีที่ 4 (ตัวอย่าง) ---
-  {
-    id: "acc401",
-    name: "การสอบบัญชีและการควบคุมภายใน",
-    year: 4,
-    isSample: true
-  },
-  {
-    id: "sem401",
-    name: "สัมมนาทางวิชาชีพการบัญชี",
-    year: 4,
-    isSample: true
-  }
-];
+const SUBJECTS = [];
 
 /* ----------------------------------------------------------------------------
  * ส่วนที่ 4: รายการชีททั้งหมด (ตัวอย่าง — ลบรายการตัวอย่างออกก่อนเปิดใช้จริง)
@@ -205,126 +141,4 @@ const SUBJECTS = [
  *     isSample: false
  *   },
  * ---------------------------------------------------------------------------- */
-const SHEETS = [
-  {
-    id: "sample-01",
-    title: "สรุปสมการบัญชีและหลักเดบิต-เครดิต",
-    subjectId: "acc101",
-    level: "ชั้นปีที่ 1",
-    semester: "1/2569",
-    examPeriod: "กลางภาค",
-    description: "ปูพื้นฐานสินทรัพย์ หนี้สิน ส่วนของเจ้าของ พร้อมหลักจำด้านเดบิต-เครดิตและตัวอย่างรายการค้าแบบย่อ",
-    contributor: "น้องดอกม่วง",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc101-midterm-1.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-02",
-    title: "ขั้นตอนการผ่านรายการไปบัญชีแยกประเภทและสมุดรายวันทั่วไป",
-    subjectId: "acc101",
-    level: "ชั้นปีที่ 1",
-    semester: "1/2569",
-    examPeriod: "กลางภาค",
-    description: "สรุปวงจรบัญชีช่วงก่อนปรับปรุงและการหายอดคงเหลือในบัญชีรูปตัว T",
-    contributor: "สมุดลายดอก",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc101-midterm-2.pdf",
-    isSample: true
-  },
-  {
-    // ตั้งใจใช้ชื่อชีทยาวเพื่อทดสอบการตัดบรรทัดบนจอมือถือ 360px
-    id: "sample-03",
-    title: "สรุปงบทดลอง รายการปรับปรุงสิ้นงวด การปิดบัญชี และการจัดทำงบการเงินเบื้องต้นสำหรับสอบปลายภาคฉบับทบทวนเร็ว",
-    subjectId: "acc101",
-    level: "ชั้นปีที่ 1",
-    semester: "1/2569",
-    examPeriod: "ปลายภาค",
-    description: "รวมรายการปรับปรุงที่ออกสอบบ่อย สูตรค่าเสื่อมราคาวิธีเส้นตรง และลำดับการจัดทำงบการเงิน",
-    contributor: "ลาเวนเดอร์สายบัญชี",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc101-final.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-04",
-    title: "ตารางคำศัพท์บัญชีไทย-อังกฤษที่พบบ่อย",
-    subjectId: "acc101",
-    level: "ชั้นปีที่ 1",
-    semester: "1/2569",
-    examPeriod: "อื่นๆ",
-    description: "รวมคำศัพท์หมวดงบแสดงฐานะการเงินและงบกำไรขาดทุนสำหรับใช้อ่านทบทวนตลอดเทอม",
-    contributor: "ปากกาสีม่วง",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc101-other.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-05",
-    title: "รวมสูตรและกราฟพื้นฐานเศรษฐศาสตร์จุลภาคสำหรับทบทวน",
-    subjectId: "acc102",
-    level: "ชั้นปีที่ 1",
-    semester: "2/2569",
-    examPeriod: "รวมเนื้อหา", // ตัวอย่างค่าที่ไม่ใช่กลางภาค/ปลายภาค ระบบจะจัดเข้า "อื่นๆ" อัตโนมัติ
-    description: "สรุปกฎอุปสงค์ อุปทาน ดุลยภาพตลาด และความยืดหยุ่นของอุปสงค์ต่อราคาแบบเข้าใจเร็ว",
-    contributor: "ชาเผือก",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc102-other.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-06",
-    title: "สรุปเงินสด งบพิสูจน์ยอดเงินฝากธนาคาร และลูกหนี้",
-    subjectId: "acc201",
-    level: "ชั้นปีที่ 2",
-    semester: "1/2569",
-    examPeriod: "กลางภาค",
-    description: "วิธีทำงบพิสูจน์ยอดเงินฝากธนาคารด้านธนาคารและด้านกิจการ พร้อมสรุปค่าเผื่อหนี้สงสัยจะสูญ",
-    contributor: "กลีบดอกไม้",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc201-midterm.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-07",
-    title: "สรุปการวิเคราะห์ต้นทุน ปริมาณ และกำไร (CVP)",
-    subjectId: "acc301",
-    level: "ชั้นปีที่ 3",
-    semester: "1/2569",
-    examPeriod: "ปลายภาค",
-    description: "รวมสูตรกำไรส่วนเกิน จุดคุ้มทุนทั้งหน่วยและบาท ยอดขายเพื่อกำไรเป้าหมาย และ Margin of Safety",
-    contributor: "หมูกรอบไม่เอาแตง",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc301-final.pdf",
-    isSample: true
-  },
-  {
-    id: "sample-08",
-    title: "เช็กลิสต์หลักฐานการสอบบัญชีและการควบคุมภายในเบื้องต้น",
-    subjectId: "acc401",
-    level: "ชั้นปีที่ 4",
-    semester: "2/2569",
-    examPeriod: "อื่นๆ",
-    description: "สรุปองค์ประกอบ COSO แบบย่อ และตัวอย่างวิธีการรวบรวมหลักฐานการสอบบัญชี",
-    contributor: "นักสืบงบดุล",
-    dateAdded: "28 ธ.ค. 2569",
-    fileType: "pdf",
-    driveFileId: "",
-    sampleFile: "samples/sample-acc401-other.pdf",
-    isSample: true
-  }
-];
+const SHEETS = [];
