@@ -1,5 +1,5 @@
 /* ============================================================================
- * โค้ดทำงานหลักของเว็บไซต์ (app.js) — ฉบับร่าง v3.1 (รองรับ B-1 + เพิ่มรายวิชาใหม่)
+ * โค้ดทำงานหลักของเว็บไซต์ (app.js) — ฉบับร่าง v3.2 (ไม่แยกกลางภาค/ปลายภาค + เพิ่มรายวิชาใหม่)
  * ----------------------------------------------------------------------------
  * - HTML, CSS, JavaScript ธรรมดา ไม่ใช้เฟรมเวิร์ก ไม่ต้อง build
  * - สร้าง DOM ด้วย createElement / createElementNS / textContent เท่านั้น
@@ -493,13 +493,6 @@
     return SAMPLE_PDF_REGEX.test(trimmed) ? trimmed : "";
   }
 
-  function normalizeExamPeriod(period) {
-    const val = typeof period === "string" ? period.trim() : "";
-    if (val === "กลางภาค") return "กลางภาค";
-    if (val === "ปลายภาค") return "ปลายภาค";
-    return "อื่นๆ";
-  }
-
   function validateSheetRecord(raw, idx, subjectMap, seenSheetIds, sourceLabel, isRemote, context) {
     if (!isPlainObject(raw)) {
       console.warn(`ข้ามรายการ ${sourceLabel}[${idx}] เพราะไม่ใช่ object`);
@@ -609,7 +602,6 @@
       subjectId: resolvedSubjectId,
       level: safeString(raw.level, ""),
       semester: safeString(raw.semester, ""),
-      examPeriod: safeString(raw.examPeriod, ""),
       description: safeString(raw.description, ""),
       contributor: safeString(raw.contributor, ""),
       dateAdded: safeString(raw.dateAdded, ""),
@@ -1198,17 +1190,11 @@
     const showSubject = Boolean(options && options.showSubject);
     const yearObj = subject ? getYearObj(subject.year) : null;
     const accentColor = yearObj ? yearObj.color : DEFAULT_ACCENT;
-    const normalizedPeriod = normalizeExamPeriod(sheet.examPeriod);
-    const rawPeriod = sheet.examPeriod;
-    const periodLabel = (rawPeriod && rawPeriod !== normalizedPeriod)
-      ? `${normalizedPeriod} (${rawPeriod})`
-      : normalizedPeriod;
 
     const badgeChildren = [];
     if (sheet.isSample) {
       badgeChildren.push(el("span", { className: "badge badge--sample", text: "ตัวอย่าง" }));
     }
-    badgeChildren.push(el("span", { className: "badge badge--period", text: periodLabel }));
     if (showSubject && subject) {
       badgeChildren.push(el("span", { className: "badge badge--subject", text: subject.name }));
     }
@@ -1714,16 +1700,6 @@
     document.title = `${subject.name} — ${SITE_DATA.config.siteName}`;
     clearNode(app);
 
-    const groupOrder = ["กลางภาค", "ปลายภาค", "อื่นๆ"];
-    const groups = new Map([
-      ["กลางภาค", []],
-      ["ปลายภาค", []],
-      ["อื่นๆ", []]
-    ]);
-    sheets.forEach((sh) => {
-      groups.get(normalizeExamPeriod(sh.examPeriod)).push(sh);
-    });
-
     const backYearHref = yearObj ? `year.html?year=${encodeURIComponent(String(yearObj.year))}` : "archive.html";
     const backYearText = yearObj ? `รายวิชา${yearObj.shortLabel}` : "คลังสรุป";
     const bodyChildren = [];
@@ -1740,21 +1716,12 @@
       );
     } else {
       bodyChildren.push(createMobileTipElement());
-      groupOrder.forEach((groupName) => {
-        const groupSheets = groups.get(groupName);
-        if (!groupSheets || groupSheets.length === 0) return;
-        const cards = groupSheets.map((sh) => createSheetCardElement(sh, subject, { showSubject: false }));
-        bodyChildren.push(
-          el("section", { className: "exam-group", attrs: { "aria-label": `ช่วงสอบ${groupName}` } }, [
-            el("h2", { className: "exam-group-title" }, [
-              createFlowerIcon(true),
-              el("span", { text: groupName }),
-              el("span", { className: "badge badge--period", text: `${groupSheets.length} ชีท` })
-            ]),
-            el("div", { className: "sheet-list" }, cards)
-          ])
-        );
-      });
+      const cards = sheets.map((sh) => createSheetCardElement(sh, subject, { showSubject: false }));
+      bodyChildren.push(
+        el("section", { className: "exam-group", attrs: { "aria-label": "รายการชีทสรุป" } }, [
+          el("div", { className: "sheet-list" }, cards)
+        ])
+      );
     }
 
     const headerChildren = [];
@@ -2007,15 +1974,6 @@
         placeholder: "เช่น 1/2569 หรือ 2/2569"
       }
     });
-    const examPeriodSelect = el("select", {
-      className: "form-control",
-      id: "up-exam-period",
-      attrs: { name: "examPeriod", required: true }
-    }, [
-      el("option", { attrs: { value: "กลางภาค" }, text: "กลางภาค" }),
-      el("option", { attrs: { value: "ปลายภาค" }, text: "ปลายภาค" }),
-      el("option", { attrs: { value: "อื่นๆ" }, text: "อื่นๆ" })
-    ]);
     const contributorInput = el("input", {
       className: "form-control",
       id: "up-contributor",
@@ -2163,21 +2121,12 @@
         ])
       ]),
       newSubjectWrap,
-      el("div", { className: "form-row-2" }, [
-        el("div", { className: "form-field" }, [
-          el("label", { className: "form-label", attrs: { for: "up-exam-period" } }, [
-            el("span", { text: "ช่วงสอบ" }),
-            el("span", { className: "form-required", text: "*" })
-          ]),
-          examPeriodSelect
+      el("div", { className: "form-field" }, [
+        el("label", { className: "form-label", attrs: { for: "up-contributor" } }, [
+          el("span", { text: "นามแฝงผู้บริจาค" }),
+          el("span", { className: "form-required", text: "*" })
         ]),
-        el("div", { className: "form-field" }, [
-          el("label", { className: "form-label", attrs: { for: "up-contributor" } }, [
-            el("span", { text: "นามแฝงผู้บริจาค" }),
-            el("span", { className: "form-required", text: "*" })
-          ]),
-          contributorInput
-        ])
+        contributorInput
       ]),
       el("div", { className: "form-field" }, [
         el("label", { className: "form-label", attrs: { for: "up-desc" }, text: "คำอธิบายเนื้อหาโดยย่อ (ไม่บังคับ)" }),
@@ -2221,7 +2170,6 @@
       const title = titleInput.value.trim();
       const rawSubjectValue = subjectSelect.value.trim();
       const semester = semesterInput.value.trim();
-      const examPeriod = normalizeExamPeriod(examPeriodSelect.value);
       const contributor = contributorInput.value.trim();
       const description = descInput.value.trim();
       const file = fileInput.files && fileInput.files[0];
@@ -2341,7 +2289,6 @@
           subjectYear: sendSubjectYear,
           level: levelText,
           semester: semester,
-          examPeriod: examPeriod,
           description: description,
           contributor: contributor,
           fileName: file.name,
