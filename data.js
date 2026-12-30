@@ -41,7 +41,7 @@ const SITE_CONFIG = {
   // วิธีเปิดใช้: นำไฟล์ apps-script/Code.gs ไปติดตั้งบนบัญชี Google foaccweb แล้ววาง URL ที่ลงท้ายด้วย /exec ที่นี่
   // หากปล่อยว่าง "" หน้าเว็บจะยังใช้ข้อมูลจาก data.js และลิงก์ Google Form สำรองด้านล่าง
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbzd8mEc8al1p3HYI9MrdECeJLPTB48AFpsC3F1Yq5SBnuNZSXSkxw7X6xUsmLq2IjJ8/exec",
-  maxUploadSizeMB: 10, // จำกัดขนาดต่อไฟล์ PDF (1–20 MB; แนะนำ 10 MB เพื่อความเสถียรของ Apps Script)
+  maxUploadSizeMB: 50, // จำกัดขนาดต่อไฟล์ PDF (1–20 MB; แนะนำ 10 MB เพื่อความเสถียรของ Apps Script)
   uploadModeNote: "ไฟล์ที่ผู้ใช้อัปโหลดจะยังไม่ขึ้นหน้าเว็บทันที แต่จะเข้าคิวรออนุมัติ (pending) ให้ผู้ดูแลตรวจลิขสิทธิ์และข้อมูลส่วนบุคคลก่อน ผู้ใช้ไม่สามารถลบไฟล์เองได้ — หากต้องการแก้ไขหรือขอลบ กรุณาส่งคำขอผ่านฟอร์มแจ้งแก้ไข/ขอลบด้านล่าง",
 
   // ลิงก์ Google Form (แยก 2 ฟอร์ม ตามข้อตกลง — ถ้ายังไม่มีปล่อยว่าง "" จะขึ้นป้าย [รอยืนยัน])
