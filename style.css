@@ -1,8 +1,96 @@
 /* ============================================================================
  * สไตล์หลัก (style.css) — Mobile-first เริ่มจากจอกว้าง 360px
  * ธีม: น่ารัก โทนม่วงคณะบัญชี ตกแต่งด้วยลายดอกไม้
- * ฟอนต์หัวข้อ: Mali | ฟอนต์เนื้อหา: Noto Sans Thai (+ ฟอนต์ระบบสำรอง)
+ * ฟอนต์: Noto Sans Thai + Noto Sans (Self-hosted .woff2 ในโฟลเดอร์ fonts/)
  * ============================================================================ */
+
+/* ============================================================================
+ * ฟอนต์เก็บในโปรเจกต์ (Self-hosted .woff2 — ไม่เรียก Google Fonts ภายนอก)
+ * หมายเหตุ: เครื่องมือสร้างชุดไฟล์นี้ไม่มีฟอนต์ Mali จึงใช้ Noto Sans Thai +
+ * Noto Sans (Latin/ตัวเลข) ครบน้ำหนัก 400–700 ขนาดรวม ~119 KB
+ * หากภายหลังต้องการใช้ Mali สำหรับหัวข้อ สามารถวางไฟล์ Mali-*.woff2 ในโฟลเดอร์
+ * fonts/ แล้วเปิดคอมเมนต์ตัวอย่าง @font-face ด้านล่างได้เลย
+ *
+ * @font-face {
+ *   font-family: "Mali";
+ *   src: url("fonts/mali-600.woff2") format("woff2");
+ *   font-weight: 600;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ * ============================================================================ */
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("fonts/noto-sans-thai-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B, U+200B-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("fonts/noto-sans-thai-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B, U+200B-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("fonts/noto-sans-thai-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B, U+200B-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("fonts/noto-sans-thai-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0E01-0E5B, U+200B-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/noto-sans-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2015, U+2018-201F, U+2022, U+2026, U+2032-2033, U+2190-2193, U+21B3, U+25B8, U+2713, U+2714;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/noto-sans-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2015, U+2018-201F, U+2022, U+2026, U+2032-2033, U+2190-2193, U+21B3, U+25B8, U+2713, U+2714;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/noto-sans-latin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2015, U+2018-201F, U+2022, U+2026, U+2032-2033, U+2190-2193, U+21B3, U+25B8, U+2713, U+2714;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/noto-sans-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2015, U+2018-201F, U+2022, U+2026, U+2032-2033, U+2190-2193, U+21B3, U+25B8, U+2713, U+2714;
+}
 
 :root {
   /* สีหลักตามใบงาน */
@@ -28,8 +116,9 @@
   --color-warn-border: #D28BB5;
 
   /* ฟอนต์ */
-  --font-heading: "Mali", "Noto Sans Thai", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Noto Sans Thai", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* เปลี่ยนเป็น "Mali", "Noto Sans Thai", ... ได้หากนำไฟล์ Mali-*.woff2 มาวางเพิ่มใน fonts/ */
+  --font-heading: "Noto Sans Thai", "Noto Sans", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Noto Sans Thai", "Noto Sans", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* มิติและเงา */
   --radius-sm: 10px;
@@ -1093,10 +1182,11 @@ p {
 }
 
 .footer-disclaimer {
-  max-width: 600px;
+  max-width: 780px;
   margin: 0 auto 10px;
   color: #463559;
   line-height: 1.55;
+  text-wrap: balance;
 }
 
 .footer-report {
@@ -1204,5 +1294,208 @@ p {
   .year-btn-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
+  }
+}
+
+/* ============================================================================
+ * ฟอร์มอัปโหลดชีทสรุป (แนวทาง B-1: Google Apps Script + Pending Review)
+ * ============================================================================ */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.form-required {
+  color: #B43D6B;
+  margin-left: 3px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(181, 103, 172, 0.22);
+}
+
+textarea.form-control {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.form-file-input {
+  padding: 10px;
+  background-color: var(--color-surface-soft);
+  border-style: dashed;
+  border-color: var(--color-year-3);
+  cursor: pointer;
+}
+
+.form-file-input::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-file-meta {
+  font-size: 0.84rem;
+  color: var(--color-primary-dark);
+  background-color: var(--color-surface-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  word-break: break-word;
+}
+
+.form-file-meta.is-error {
+  background-color: #FDF0F3;
+  color: #8F2442;
+}
+
+.form-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+
+.form-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background-color: var(--color-warn-bg);
+  border: 1px solid var(--color-warn-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.form-checkbox-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.form-status {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  word-break: break-word;
+}
+
+.form-status--info {
+  background-color: var(--color-surface-soft);
+  border-color: var(--color-border);
+  color: var(--color-primary-dark);
+}
+
+.form-status--success {
+  background-color: #EFF9F3;
+  border-color: #8BC9A3;
+  color: #1F5B37;
+}
+
+.form-status--error {
+  background-color: #FDF0F3;
+  border-color: #DF9BAE;
+  color: #8F2442;
+}
+
+.btn:disabled,
+.btn[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.remote-sync-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.remote-sync-note--error {
+  background-color: var(--color-warn-bg);
+  border-color: var(--color-warn-border);
+  color: var(--color-primary-dark);
+}
+
+.upload-policy-note {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-highlight);
+  background-color: var(--color-warn-bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
